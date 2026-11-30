@@ -118,7 +118,7 @@
     <div class="brand" onclick="goHome()"><div class="brand-mark"></div><span class="brand-name">Sail</span></div>
     <div id="bar-sec"><span class="bar-pfx">//</span><input type="text" id="bar" placeholder="enter url or search query" autocomplete="off" spellcheck="false"><button id="go-btn" onclick="nav()">GO</button></div>
     <div class="nav-r">
-        <div class="wisp-w"><span class="wlbl">Node</span><select id="wispSelect" onchange="switchWisp()"><option value="wss://wisp.mercurywork.shop/">Mercury</option><option value="wss://anura.pro/">Anura</option><option value="wss://geometry1.gleeze.com/">Mine</option></select></div>
+        <div class="wisp-w"><span class="wlbl">Node</span><select id="wispSelect" onchange="switchWisp()"><option value="wss://wisp.mercurywork.shop/">Mercury</option><option value="wss://anura.pro/">Anura</option><option value="wss://geometry1.gleeze.com/">Gleeze (JS)</option><option value="wss://holywisp.gleeze.com/">Gleeze (Holy)</option></select></div>
         <div class="stat-w"><span class="slbl">Signal</span><div id="statusDot"></div></div>
     </div>
 </div>
@@ -254,7 +254,7 @@
 </style>
 <div id="minePinOverlay" role="dialog" aria-modal="true" aria-labelledby="minePinTitle">
   <div id="minePinCard">
-    <div class="pin-top"><span>SAIL / BRIDGE ACCESS</span><span class="pin-mark">CHART ROOM · 03</span></div><div class="pin-emblem" aria-hidden="true">✥</div><h2 id="minePinTitle">Restricted navigation node</h2><p>AUTHORIZATION REQUIRED<br>Confirm bridge credentials to engage the private navigation route.</p>
+    <div class="pin-top"><span>SAIL / BRIDGE ACCESS</span><span class="pin-mark">CHART ROOM · 03</span></div><div class="pin-emblem" aria-hidden="true">✥</div><h2 id="minePinTitle">Restricted navigation node</h2><p>AUTHORIZATION REQUIRED<br>Confirm bridge credentials to engage the Gleeze navigation route.</p>
     <input id="minePinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="9-digit PIN">
     <div id="minePinError" role="status" aria-live="polite"></div>
     <div id="minePinActions"><button id="minePinCancel" type="button">Cancel</button><button id="minePinSubmit" type="button">Unlock</button></div>
@@ -266,7 +266,7 @@
   const isOg=!!document.getElementById('server');
   const selector=document.getElementById(isOg?'server':'wispSelect');
   if(!selector)return;
-  const mineValue='wss://geometry1.gleeze.com/';
+  const gleezValues=['wss://geometry1.gleeze.com/','wss://holywisp.gleeze.com/'];
   const overlay=document.getElementById('minePinOverlay'),input=document.getElementById('minePinInput'),error=document.getElementById('minePinError');
   let previous=selector.value,pending=null;
   function setTransport(value){
@@ -276,7 +276,7 @@
   function closeModal(){overlay.classList.remove('open');input.value='';error.textContent='';pending=null;}
   function cancel(){selector.value=previous;closeModal();}
   function submit(){if(input.value===REQUIRED_PIN){const value=pending;previous=value;selector.value=value;closeModal();setTransport(value);}else{error.textContent='Incorrect PIN. Try again.';input.value='';input.focus();}}
-  function onChange(){const value=selector.value;if(value===mineValue&&previous!==mineValue){pending=value;selector.value=previous;overlay.classList.add('open');input.focus();}else{previous=value;setTransport(value);}}
+  function onChange(){const value=selector.value;if(gleezValues.includes(value)&&!gleezValues.includes(previous)){pending=value;selector.value=previous;overlay.classList.add('open');input.focus();}else{previous=value;setTransport(value);}}
   if(isOg)window.changeServer=onChange;else window.switchWisp=onChange;
   document.getElementById('minePinSubmit').addEventListener('click',submit);
   document.getElementById('minePinCancel').addEventListener('click',cancel);
