@@ -8,9 +8,9 @@ const PUBLIC_PATHS = ["/login", "/api/auth", "/dev-messages.js"];
 const ALLOWED_PAGES = [
   "/index.html",
   "/cyber.html",
-  "/deepspace.html",
-  "/og.html",
-  "/nautical.html",
+  "/purple.html",
+  "/yellow.html",
+  "/blueish.html",
   "/privacy.md",
   "/terms.md",
   "/domains.txt",
